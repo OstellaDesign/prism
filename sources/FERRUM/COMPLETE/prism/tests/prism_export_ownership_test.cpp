@@ -27,10 +27,6 @@
 #include <QWheelEvent>
 #include <atomic>
 #include <functional>
-#ifdef QT_STATICPLUGIN
-#include <QtPlugin>
-Q_IMPORT_PLUGIN(QOffscreenIntegrationPlugin)
-#endif
 
 namespace prism {
 struct PrismStudioProbe {

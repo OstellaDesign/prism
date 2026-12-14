@@ -13,14 +13,6 @@
 #include <QDebug>
 #include "armistice/armistice_runtime.h"
 
-#ifdef QT_STATICPLUGIN
-#include <QtPlugin>
-Q_IMPORT_PLUGIN(QWindowsIntegrationPlugin)
-Q_IMPORT_PLUGIN(QModernWindowsStylePlugin)
-Q_IMPORT_PLUGIN(QICOPlugin)
-Q_IMPORT_PLUGIN(QJpegPlugin)
-#endif
-
 #include "armistice/armistice_launcher.h"
 #include "armistice/armistice_logging.h"
 #include "armistice/armistice_theme.h"

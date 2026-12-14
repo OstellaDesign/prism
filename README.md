@@ -6,9 +6,9 @@ Pull a color palette from an image and export it as a PNG swatch sheet, Adobe Sw
 
 ## Download for Windows
 
-[Download PRISM for Windows x64](https://github.com/OstellaDesign/prism/releases/tag/v0.1.0). Extract the entire ZIP to a writable folder and open `prism.exe`. PRISM keeps its settings in the `data` folder beside the app.
+[Download PRISM for Windows x64](https://github.com/OstellaDesign/prism/releases/download/v0.1.1/prism.exe). Save `prism.exe` in a writable folder and open it. PRISM keeps its settings in the `data` folder beside the app.
 
-The ZIP includes Qt. If Windows reports a missing Visual C++ runtime, install the [Microsoft Visual C++ x64 Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist).
+[Release notes, source downloads, and checksums](https://github.com/OstellaDesign/prism/releases/tag/v0.1.1)
 
 ## Use PRISM
 
