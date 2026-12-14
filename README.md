@@ -1,0 +1,29 @@
+# PRISM
+
+Pull a color palette from an image and export it as a PNG swatch sheet, Adobe Swatch Exchange (.ase), and JSON.
+
+![PRISM showing an extracted color palette](docs/prism.png)
+
+## Download for Windows
+
+[Download PRISM for Windows x64](https://github.com/OstellaDesign/prism/releases/tag/v0.1.0). Extract the entire ZIP to a writable folder and open `prism.exe`. PRISM keeps its settings in the `data` folder beside the app.
+
+The ZIP includes Qt. If Windows reports a missing Visual C++ runtime, install the [Microsoft Visual C++ x64 Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist).
+
+## Use PRISM
+
+Open or drop an image, use **Fit** to frame it, and adjust the color count. Click a swatch or focus it and press **Space** to copy its hex code.
+
+Select **Export palette…** and choose a folder. PRISM asks before replacing an existing export. When it finishes, **Open folder** takes you to the PNG, ASE, and JSON files.
+
+Try the [Prismatic Field example image](docs/examples/prismatic-field.png) and see the [PNG swatch sheet](docs/examples/prismatic-field_PALETTE.png), [Adobe ASE](docs/examples/prismatic-field_PALETTE.ase), or [JSON palette](docs/examples/prismatic-field_PALETTE.json) it produces.
+
+## Build from source
+
+See the [Windows build guide](build.md).
+
+## About this project
+
+I’m a graphic designer by trade. I build software for fun in my spare time, and this is a hobby project I vibe-coded with AI assistance. I’m learning as I go, so expect the occasional bug or rough edge. Give it a try on your own setup before relying on it for important work. Bug reports and constructive feedback are welcome, and I’ll get to them as time allows.
+
+Made by Ostella. First-party code is available under [GPL-3.0-or-later](license.txt). [Third-party notices](third_party/index.md)
