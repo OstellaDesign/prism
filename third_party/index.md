@@ -8,4 +8,4 @@
 - [stb headers and their license terms](stb)
 - [Microsoft Visual C++ runtime terms](microsoft/visual_cpp_runtime_2026.txt)
 
-These components retain their own licenses and copyright notices. The PRISM icon and busy cursor are original artwork by Ostella.
+These components retain their own licenses and copyright notices. The PRISM icon and busy cursor are original artwork by OstellaDesign.

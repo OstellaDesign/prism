@@ -26,4 +26,4 @@ See the [Windows build guide](build.md).
 
 I’m a graphic designer by trade. I build software for fun in my spare time, and this is a hobby project I vibe-coded with AI assistance. I’m learning as I go, so expect the occasional bug or rough edge. Give it a try on your own setup before relying on it for important work. Bug reports and constructive feedback are welcome, and I’ll get to them as time allows.
 
-Made by Ostella. First-party code is available under [GPL-3.0-or-later](license.txt). [Third-party notices](third_party/index.md)
+Made by OstellaDesign. First-party code is available under [GPL-3.0-or-later](license.txt). [Third-party notices](third_party/index.md)
