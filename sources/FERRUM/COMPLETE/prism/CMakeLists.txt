@@ -46,6 +46,9 @@ set(PRISM_SOURCES
 include(${CMAKE_CURRENT_SOURCE_DIR}/../../CORE/cmake/armistice_app_icon.cmake)
 armistice_app_icon(prism PRISM_RC)
 add_executable(prism WIN32 ${PRISM_SOURCES} ${PRISM_RC})
+qt_add_resources(prism prism_icon
+    PREFIX "/prism" BASE "${ARMISTICE_ICO_DIR}"
+    FILES "${ARMISTICE_ICO_DIR}/prism.ico")
 
 target_include_directories(prism PRIVATE
     src

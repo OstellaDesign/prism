@@ -11,6 +11,7 @@
 
 #include <QApplication>
 #include <QDebug>
+#include <QIcon>
 #include "armistice/armistice_runtime.h"
 
 #include "armistice/armistice_launcher.h"
@@ -41,6 +42,7 @@ int main(int argc, char *argv[]) {
     QApplication app(argc, argv);
     app.setApplicationName("Prism");
     app.setOrganizationName("Armistice");
+    app.setWindowIcon(QIcon(QStringLiteral(":/prism/prism.ico")));
     if (!Armistice::Runtime::initialize(QStringLiteral("prism"))) {
         qCritical().noquote() << Armistice::Runtime::error();
         return 2;

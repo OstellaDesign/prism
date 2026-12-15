@@ -110,13 +110,14 @@ ArmisticeLauncher::ArmisticeLauncher(
     //
     // Resolution order:
     //   1. ARMISTICE_ICON env var (explicit override)
-    //   2. <exe_basename>.ico in FERRUM/CORE/ico/  (named per-app match)
-    //   3. argentum.ico (fleet fallback)
+    //   2. Named fleet icon or argentum.ico when canonical fallback is enabled
+    //   3. Application icon already set by the caller
     {
+        QString appIconPath = QString::fromUtf8(qgetenv("ARMISTICE_ICON"));
+#if ARMISTICE_CANONICAL_PATH_FALLBACK
         const QString icoDir = "C:/ARMISTICE/FERRUM/CORE/ico/";
         const QString argentumPath = icoDir + "argentum.ico";
 
-        QString appIconPath = QString::fromUtf8(qgetenv("ARMISTICE_ICON"));
         if (appIconPath.isEmpty() || !QFile::exists(appIconPath)) {
             const QString exeName =
                 QFileInfo(QCoreApplication::applicationFilePath())
@@ -124,6 +125,7 @@ ArmisticeLauncher::ArmisticeLauncher(
             const QString namedPath = icoDir + exeName + ".ico";
             appIconPath = QFile::exists(namedPath) ? namedPath : argentumPath;
         }
+#endif
 
         if (QFile::exists(appIconPath)) {
             QIcon icon(appIconPath);
