@@ -6,7 +6,7 @@ headers used by the build are included in [third_party/stb](third_party/stb).
 
 ## Build the static Qt SDK
 
-Extract `qt-source-6.12.1.zip` from the [release](https://github.com/OstellaDesign/prism/releases/tag/v0.1.2).
+Extract `qt-source-6.12.1.zip` from the [release](https://github.com/OstellaDesign/prism/releases/tag/v0.1.3).
 From the repository root, point `$archives` at the extracted folder containing
 the three Qt `.tar.xz` files and `jasper-4.2.9.tar.gz`. Choose short, writable
 directories for both builds.
@@ -75,3 +75,7 @@ packager with a fresh output directory.
 ```
 
 The ZIP contains PRISM, the selected Qt libraries and plugins, and their notices.
+
+## Desktop fonts and testing
+
+The executable includes Inter, Cinzel Bold and JetBrains Mono Regular. Their SIL Open Font License notices are in [the font directory](sources/FERRUM/CORE/resources/fonts). The Windows icon is embedded in the executable. Keep `ARMISTICE_QA_HOOKS=OFF` for distribution. Local developers can enable it for automated captures and interaction tests.

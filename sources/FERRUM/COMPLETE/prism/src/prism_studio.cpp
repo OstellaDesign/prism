@@ -312,10 +312,13 @@ PrismStudio::PrismStudio(QWidget *parent) : QMainWindow(parent) {
     m_worker->start();
 
     refreshControls();
+#if ARMISTICE_QA_HOOKS
     if (qEnvironmentVariableIsSet("ARMISTICE_AUTO_GRAB")) {
         const QString fixture = qEnvironmentVariable("ARMISTICE_PRISM_PREVIEW_INPUT");
         if (QFileInfo(fixture).isFile()) openArtifacts({fixture});
     }
+#endif
+
 }
 
 PrismStudio::~PrismStudio() {
