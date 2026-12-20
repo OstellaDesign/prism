@@ -56,13 +56,8 @@ int main(int argc, char *argv[]) {
     qRegisterMetaType<prism::Swatch>("prism::Swatch");
     qRegisterMetaType<std::vector<prism::Swatch>>("std::vector<prism::Swatch>");
 
-    auto *launcher = new PrismLauncher;
-    QObject::connect(launcher, &ArmisticeLauncher::launched,
-                     [](const QString &) {
-        auto *studio = new prism::PrismStudio;
-        studio->show();
+    PrismLauncher launcher;
+    return Armistice::runApp(launcher, [](const QString&) {
+        return new prism::PrismStudio;
     });
-    launcher->show();
-
-    return app.exec();
 }

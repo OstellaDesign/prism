@@ -225,7 +225,7 @@ PrismStudio::PrismStudio(QWidget *parent) : QMainWindow(parent) {
     setWindowTitle("PRISM // The Prism");
     applyWindowPreset(this, WindowPreset::Compact);
     setAcceptDrops(true);
-    armisticeFramelessSetup(this);
+    armisticeFramelessSetup(this, WindowKey::CloseX);
     setStatusBar(nullptr);
     /* QA-swarm fix: free the studio (and join its worker thread via
        ~PrismStudio) on close instead of leaking the window + a thread
@@ -243,16 +243,6 @@ PrismStudio::PrismStudio(QWidget *parent) : QMainWindow(parent) {
 
     m_titleBar = new ArmisticeTitleBar(this, "PRISM", IDENTITY_LAT);
     rootLayout->addWidget(m_titleBar);
-    connect(m_titleBar, &ArmisticeTitleBar::minimizeClicked, this, [this]() {
-        ArmisticeAnim::minimize(this);
-    });
-    connect(m_titleBar, &ArmisticeTitleBar::maximizeClicked, this, [this]() {
-        if (isMaximized()) ArmisticeAnim::unmaximize(this);
-        else               ArmisticeAnim::maximize(this);
-    });
-    connect(m_titleBar, &ArmisticeTitleBar::closeClicked, this, [this]() {
-        ArmisticeAnim::closeFade(this);   // fade-to-void, mirror of minimize
-    });
 
     auto *content = new QWidget;
     auto *contentLayout = new QHBoxLayout(content);
@@ -683,9 +673,6 @@ void PrismStudio::keyPressEvent(QKeyEvent *ev) {
             return;
         }
         Armistice::confirmEscape(this, ev);
-        return;
-    case Qt::Key_X:
-        if (ev->modifiers() == Qt::NoModifier) close();
         return;
     case Qt::Key_O:   onOpen(); return;
     case Qt::Key_E:

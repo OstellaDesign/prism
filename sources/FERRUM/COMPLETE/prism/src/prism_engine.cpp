@@ -4,6 +4,7 @@
  * ARMISTICE Protocol // PRISMA // THE PRISM
  */
 
+#include "armistice/armistice_png.h"
 #include "prism_engine.h"
 
 #include "armistice/armistice_parallel.h"
@@ -256,10 +257,7 @@ QString exportSpecSheet(const std::vector<Swatch> &palette,
 
     QDir().mkpath(outDir);
     const QString outPath = paletteExportPath(sourcePath, outDir, QStringLiteral("png"));
-    QSaveFile out(outPath);
-    out.setDirectWriteFallback(false);
-    if (!out.open(QIODevice::WriteOnly) || !canvas.save(&out, "PNG") || !out.commit())
-        return {};
+    if (!Armistice::savePngAtomic(canvas, outPath)) return {};
     return outPath;
 }
 
