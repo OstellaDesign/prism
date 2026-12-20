@@ -2,7 +2,9 @@
 
 Pull a color palette from an image and export it as a PNG swatch sheet, Adobe Swatch Exchange (.ase), and JSON.
 
-![PRISM showing an extracted color palette](docs/prism.png)
+[Watch Prism in action](https://ostella.design/applications/prism/)
+
+![PRISM showing the Prismatic Field example beside its ranked swatches and color percentages](docs/prism.png)
 
 ## Download for Windows
 
