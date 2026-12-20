@@ -56,6 +56,7 @@ public:
     void requestExtract(const QString &path, const QImage &thumbnail, int k,
                         quint64 generation);
     void shutdown();
+    void cancelPending();
 
 signals:
     void extracted(QString path, int k, quint64 generation, std::vector<Swatch> palette);
@@ -142,6 +143,7 @@ private:
     QStringList          m_playlist;
     int                  m_index        = 0;
     int                  m_k            = 6;
+    bool                 m_extracting = false;
     quint64              m_requestGeneration = 0;
     QString              m_sourcePath;
     QImage               m_sourceThumbnail;

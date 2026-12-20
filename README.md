@@ -6,15 +6,15 @@ Pull a color palette from an image and export it as a PNG swatch sheet, Adobe Sw
 
 ## Download for Windows
 
-[Download PRISM for Windows x64](https://github.com/OstellaDesign/prism/releases/download/v0.1.3/prism.exe). Save `prism.exe` in a writable folder and open it. PRISM keeps its settings in the `data` folder beside the app.
+[Download PRISM for Windows x64](https://github.com/OstellaDesign/prism/releases/download/v0.1.4/prism.exe). Save `prism.exe` in a writable folder and open it. PRISM keeps its settings in the `data` folder beside the app.
 
-[Release notes, source downloads, and checksums](https://github.com/OstellaDesign/prism/releases/tag/v0.1.3)
+[Release notes, source downloads, and checksums](https://github.com/OstellaDesign/prism/releases/tag/v0.1.4)
 
 ## Use PRISM
 
 Open or drop an image, use **Fit** to frame it, and adjust the color count. Click a swatch or focus it and press **Space** to copy its hex code.
 
-Select **Export palette…** and choose a folder. PRISM asks before replacing an existing export. When it finishes, **Open folder** takes you to the PNG, ASE, and JSON files.
+Select **Export palette…** or press **Ctrl+E** and choose a folder. Press **Esc** to cancel a pending extraction, or twice while idle to close the studio. PRISM asks before replacing an existing export. When it finishes, **Open folder** takes you to the PNG, ASE, and JSON files.
 
 Try the [Prismatic Field example image](docs/examples/prismatic-field.png) and see the [PNG swatch sheet](docs/examples/prismatic-field_PALETTE.png), [Adobe ASE](docs/examples/prismatic-field_PALETTE.ase), or [JSON palette](docs/examples/prismatic-field_PALETTE.json) it produces.
 

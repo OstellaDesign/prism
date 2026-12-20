@@ -5,6 +5,7 @@
  */
 
 #include "prism_studio.h"
+#include "armistice/armistice_export_notice.h"
 
 #include "armistice/armistice_anim.h"
 #include "armistice/armistice_bootstrap.h"
@@ -181,6 +182,12 @@ void PrismWorker::requestExtract(const QString &path, const QImage &thumbnail,
     m_pendingK    = k;
     m_hasPending  = true;
     m_cond.wakeOne();
+}
+
+void PrismWorker::cancelPending() {
+    QMutexLocker lock(&m_mutex);
+    m_hasPending = false;
+    m_pendingThumbnail = {};
 }
 
 void PrismWorker::shutdown() {
@@ -476,6 +483,7 @@ void PrismStudio::onNext() {
 }
 
 void PrismStudio::loadImage(const QString &path, bool skipPixmap) {
+    m_extracting = false;
     ++m_requestGeneration;
     m_committedPalette.reset();
     m_exportBtn->setEnabled(false);
@@ -498,6 +506,7 @@ void PrismStudio::loadImage(const QString &path, bool skipPixmap) {
     if (m_sourcePath != path || m_sourceThumbnail.isNull()) return;
 
     setStatus(QStringLiteral("Extracting palette…"));
+    m_extracting = true;
     m_worker->requestExtract(path, m_sourceThumbnail, m_k, m_requestGeneration);
 }
 
@@ -527,6 +536,7 @@ void PrismStudio::onExtracted(QString path, int k, quint64 generation,
     // The epoch also rejects A -> B -> A and K changes that return to old K.
     if (generation != m_requestGeneration ||
         path != m_playlist.value(m_index) || k != m_k) return;
+    m_extracting = false;
     if (palette.empty()) {
         m_committedPalette.reset();
         setStatus(QStringLiteral("Palette extraction failed."));
@@ -664,8 +674,18 @@ void PrismStudio::setStatus(const QString &message, const QString &exportDirecto
 void PrismStudio::keyPressEvent(QKeyEvent *ev) {
     switch (ev->key()) {
     case Qt::Key_Escape:
+        if (ev->isAutoRepeat()) return;
+        if (m_extracting) {
+            m_worker->cancelPending();
+            ++m_requestGeneration; // Discard an extraction already running on a thumbnail.
+            m_extracting = false;
+            setStatus(tr("Extraction cancelled."));
+            return;
+        }
+        Armistice::confirmEscape(this, ev);
+        return;
     case Qt::Key_X:
-        close();
+        if (ev->modifiers() == Qt::NoModifier) close();
         return;
     case Qt::Key_O:   onOpen(); return;
     case Qt::Key_E:
