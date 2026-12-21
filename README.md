@@ -1,4 +1,4 @@
-<a href="https://github.com/OstellaDesign/OstellaDesign/blob/main/gradus/prisma.md"><img src="https://raw.githubusercontent.com/OstellaDesign/OstellaDesign/main/assets/gradus/prisma.png" width="72" height="72" alt="PRISMA · The Prism" align="right"></a>
+<a href="https://github.com/OstellaDesign/OstellaDesign/blob/main/gradus/prisma.md"><img src="assets/prism.png" width="72" height="72" alt="Prism app icon" align="right"></a>
 
 # PRISM
 
