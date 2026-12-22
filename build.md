@@ -65,6 +65,11 @@ point `$qt` at the shared SDK directory, set `-DPRISM_STATIC=OFF`, and omit the
 three `JASPER_*` arguments in the configure command above. Add `$qt/bin` to
 `PATH` before running tests and PRISM.
 
+GitHub Actions runs the shared Qt build and every registered CTest test on
+Windows x64. To match CI locally, use the Qt 6.8.3 MSVC x64 SDK with Qt SVG
+and Qt Image Formats and use `build/ci` as the fresh build directory.
+The static SDK procedure above covers the one-file release profile.
+
 The `v0.1.0` ZIP was built this way. To reproduce its package layout, run the
 packager with a fresh output directory.
 
